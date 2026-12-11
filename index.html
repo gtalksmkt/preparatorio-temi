@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Preparatório TEMI 2026 — Mentorias 1ª e 2ª Fase | Intensive Talks</title>
-  <meta name="description" content="Mentoria TEMI 2026: preparatório completo, contínuo e direcionado para o Título de Especialista em Medicina Intensiva. Intensive Talks + Valor Médico · Grupo Talks.">
+  <title>Preparatório TEMI 2027 — Mentorias 1ª e 2ª Fase | Intensive Talks</title>
+  <meta name="description" content="Mentoria TEMI 2027: preparatório completo, contínuo e direcionado para o Título de Especialista em Medicina Intensiva. Intensive Talks + Valor Médico · Grupo Talks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800;0,9..40,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 
   <style>
   /* ═══ RESET & TOKENS ═══════════════════════════════════════ */
@@ -20,7 +20,7 @@
     --acc:      #2EE96F;
     --ad:       rgba(46,233,111,.12);
     --ag:       rgba(46,233,111,.35);
-    --font:     'DM Sans', -apple-system, sans-serif;
+    --font:     'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --r:        22px;
     --gbg:      linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.022));
     --gbd:      rgba(255,255,255,.14);
@@ -191,8 +191,11 @@
   .profs-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:960px; margin:0 auto; position:relative; z-index:1; }
   .prof-card { padding:34px 30px; background:var(--gbg); border:1px solid var(--gbd); backdrop-filter:var(--gbl); -webkit-backdrop-filter:var(--gbl); box-shadow:var(--gsw); border-radius:var(--r); transition:transform .25s,border-color .25s; overflow:hidden; }
   .prof-card:hover { transform:translateY(-4px); border-color:rgba(46,233,111,.35); }
-  .prof-photo { margin:-34px -30px 26px; position:relative; }
-  .prof-photo img { width:100%; height:340px; object-fit:cover; object-position:center 12%; display:block; }
+  .prof-photo { margin:-34px -30px 26px; position:relative; aspect-ratio:4/5; overflow:hidden; background:#1a1f1c; }
+  /* mesmo enquadramento nas duas fotos: rosto do mesmo tamanho e na mesma altura */
+  .prof-photo img { position:absolute; display:block; height:auto; max-width:none; }
+  .ph-adailton { width:127%; left:-13.5%; top:-30.6%; }
+  .ph-maria { width:100%; left:0; top:-8.5%; }
   .prof-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(3,5,4,.55) 100%); pointer-events:none; }
   .prof-card-tag { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--acc); margin-bottom:8px; }
   .prof-card-name { font-size:23px; font-weight:900; color:var(--white); letter-spacing:-.4px; margin-bottom:4px; }
@@ -203,6 +206,54 @@
   .cred-tag-icon svg { width:20px; height:20px; stroke:var(--acc); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .cred-tag p { font-size:13.5px; color:var(--gl); }
   .cred-tag p strong { color:var(--white); font-weight:600; }
+
+  .years-band { max-width:960px; margin:0 auto 28px; display:flex; align-items:center; justify-content:center; gap:22px; padding:22px 30px; border-radius:var(--r); background:linear-gradient(160deg,rgba(46,233,111,.13),rgba(46,233,111,.04)); border:1.5px solid rgba(46,233,111,.45); position:relative; z-index:1; }
+  .yb-n { font-size:clamp(48px,7vw,72px); font-weight:900; color:var(--acc); letter-spacing:-2px; line-height:1; text-shadow:0 0 50px rgba(46,233,111,.3); }
+  .yb-t strong { display:block; font-size:clamp(16px,2.2vw,21px); font-weight:800; color:var(--white); }
+  .yb-t span { font-size:14px; color:var(--gl); }
+  .prof-traj { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .prof-traj li { padding:12px 16px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--gbd); font-size:13.5px; color:var(--gl); }
+  .pt-k { display:block; font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--acc); margin-bottom:2px; }
+
+  /* ═══ MÉTODO ═════════════════════════════════════════════════ */
+  .met-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; max-width:1060px; margin:0 auto; counter-reset:m; }
+  .met-step { position:relative; padding:30px 24px; border-radius:var(--r); background:var(--gbg); border:1px solid var(--gbd); box-shadow:var(--gsw); transition:transform .25s,border-color .25s; }
+  .met-step:hover { transform:translateY(-4px); border-color:rgba(46,233,111,.35); }
+  .met-step:not(:last-child)::after { content:'→'; position:absolute; right:-14px; top:42px; color:var(--acc); font-weight:800; z-index:2; }
+  .met-n { width:44px; height:44px; border-radius:50%; background:var(--acc); color:#03150a; font-weight:900; font-size:19px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; box-shadow:0 0 24px var(--ag); }
+  .met-step h4 { font-size:17px; color:var(--white); margin-bottom:6px; }
+  .met-step p { font-size:13.5px; color:var(--gl); line-height:1.6; }
+
+  /* ═══ FOLDER / CAPTURA ═══════════════════════════════════════ */
+  #folder { background:linear-gradient(135deg,rgba(46,233,111,.06) 0%,transparent 60%); }
+  .folder-in { display:grid; grid-template-columns:.8fr 1.2fr; gap:70px; align-items:center; }
+  .book-stage { perspective:1400px; display:flex; justify-content:center; }
+  .book { position:relative; width:230px; transform:rotateY(-24deg) rotateX(4deg); transform-style:preserve-3d; transition:transform .5s ease; }
+  .book:hover { transform:rotateY(-10deg) rotateX(2deg); }
+  .book img { display:block; width:100%; border-radius:3px 8px 8px 3px; box-shadow:24px 28px 50px rgba(0,0,0,.6),0 0 70px rgba(46,233,111,.12); }
+  .book::before { content:''; position:absolute; top:3px; bottom:3px; left:100%; width:16px; background:repeating-linear-gradient(0deg,#f2f2f2 0 2px,#cfcfcf 2px 3px); transform:rotateY(90deg); transform-origin:left; border-radius:0 2px 2px 0; }
+  .book::after { content:''; position:absolute; inset:0; border-radius:3px 8px 8px 3px; background:linear-gradient(90deg,rgba(255,255,255,.12) 0,rgba(0,0,0,.25) 3%,transparent 7%,transparent 80%,rgba(255,255,255,.06)); pointer-events:none; }
+  .book-sm { width:150px; }
+  .lead-form { display:grid; gap:12px; max-width:460px; }
+  .lead-form input, .lead-form select { width:100%; padding:15px 18px; border-radius:14px; border:1px solid var(--gbd); background:rgba(255,255,255,.05); color:var(--white); font-family:var(--font); font-size:15px; outline:none; transition:border-color .2s; }
+  .lead-form select { color:var(--gl); appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--acc) 50%),linear-gradient(135deg,var(--acc) 50%,transparent 50%); background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%; background-size:6px 6px; background-repeat:no-repeat; }
+  .lead-form select option { background:#131816; color:var(--white); }
+  .lead-form input:focus, .lead-form select:focus { border-color:var(--acc); }
+  .lead-form .btn { width:100%; margin-top:4px; }
+  .lead-form .btn:disabled { opacity:.6; cursor:wait; }
+  .lf-msg { font-size:13px; min-height:18px; }
+  .lf-msg.err { color:#ff8a8a; }
+  .lf-ok { padding:18px; border-radius:14px; background:var(--ad); border:1px solid rgba(46,233,111,.35); color:var(--white); font-size:15px; }
+
+  #lead-pop { position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:0; pointer-events:none; transition:opacity .3s; }
+  #lead-pop.vis { opacity:1; pointer-events:auto; }
+  .lp-box { position:relative; display:flex; align-items:center; gap:30px; max-width:720px; width:100%; max-height:92vh; overflow:auto; padding:34px 36px; border-radius:var(--r); background:#0d120f; border:1.5px solid rgba(46,233,111,.45); box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 80px rgba(46,233,111,.12); transform:translateY(16px) scale(.97); transition:transform .3s; }
+  #lead-pop.vis .lp-box { transform:none; }
+  .lp-book { perspective:1000px; flex-shrink:0; }
+  .lp-body h3 { font-size:22px; color:var(--white); line-height:1.2; margin-bottom:6px; }
+  .lp-body > p { font-size:14px; color:var(--gl); margin-bottom:18px; }
+  .lp-x { position:absolute; top:12px; right:14px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(255,255,255,.08); color:var(--white); font-size:22px; cursor:pointer; }
+  .lp-x:hover { background:rgba(255,255,255,.16); }
 
   /* ═══ TEMAS ══════════════════════════════════════════════════ */
   #temas { position:relative; overflow:hidden; }
@@ -250,7 +301,7 @@
     border-radius:var(--r);
   }
   .pcard::before {
-    content:'★ TURMA 2026'; position:absolute; top:0; left:50%; transform:translate(-50%,-50%);
+    content:'★ TURMA 2027'; position:absolute; top:0; left:50%; transform:translate(-50%,-50%);
     padding:5px 16px; border-radius:999px; white-space:nowrap;
     background:var(--acc); color:#03150a; font-size:10px; font-weight:800; letter-spacing:1px;
     box-shadow:0 6px 18px rgba(46,233,111,.35);
@@ -265,6 +316,18 @@
   .pcard-price-pre { font-size:14px; font-weight:600; color:var(--gm); margin-bottom:3px; }
   .pcard-price-val { font-size:38px; font-weight:900; color:var(--acc); letter-spacing:-1px; line-height:1; }
   .pcard-price-period { font-size:12px; color:var(--gm); margin-top:6px; }
+  .pcard-lot-now { display:inline-block; margin-bottom:12px; padding:5px 14px; border-radius:999px; background:var(--ad); border:1px solid rgba(46,233,111,.35); color:var(--acc); font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
+  .lots { list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:22px; }
+  .lots li { display:grid; grid-template-columns:22px 1fr auto; align-items:center; gap:4px 12px; padding:12px 16px; border-radius:12px; border:1px solid var(--gbd); background:rgba(255,255,255,.03); font-size:13.5px; color:var(--gm); }
+  .lots li::before { content:''; width:18px; height:18px; grid-row:span 2; background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
+  .lots li.locked { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E"); }
+  .lots li.now { --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E"); color:var(--acc); border-color:rgba(46,233,111,.5); background:var(--ad); }
+  .lots li.past { display:none; }
+  .lot-n { font-weight:700; color:var(--white); }
+  .lots li.locked .lot-n { color:var(--gl); }
+  .lot-d { grid-column:2; font-size:12px; }
+  .lot-v { grid-column:3; grid-row:1 / span 2; text-align:right; font-weight:700; font-size:14px; line-height:1.3; }
+  .lot-v small { display:block; font-weight:500; font-size:11.5px; color:var(--gm); }
   .pcard .btn { width:100%; justify-content:center; margin-top:14px; }
   .pcard-wpp { text-align:center; margin-top:16px; font-size:13px; color:var(--gm); }
   .pcard-wpp a { color:var(--acc); font-weight:600; }
@@ -299,6 +362,9 @@
     .temas-grid { grid-template-columns:1fr 1fr; }
     .profs-grid { grid-template-columns:1fr; }
     .temiflix { flex-direction:column; text-align:center; align-items:center; }
+    .met-grid { grid-template-columns:1fr 1fr; }
+    .met-step:not(:last-child)::after { display:none; }
+    .folder-in { grid-template-columns:1fr; gap:44px; }
   }
   @media (max-width:600px) {
     .sec { padding:72px 20px; }
@@ -312,6 +378,11 @@
     #hero { min-height:auto; padding-bottom:64px; }
     .temiflix { padding:30px 24px; }
     .pcard { padding:38px 24px; }
+    .met-grid { grid-template-columns:1fr; }
+    .years-band { flex-direction:column; text-align:center; gap:6px; }
+    .book { width:180px; }
+    .lp-box { flex-direction:column; padding:30px 22px 24px; gap:18px; text-align:left; }
+    .book-sm { width:100px; }
 
     #sticky { left:12px; right:12px; bottom:14px; transform:translateY(20px); }
     #sticky.vis { transform:translateY(0); }
@@ -334,7 +405,7 @@
     <div class="nav-r">
       <a href="https://wa.me/5585998302705" class="nav-wpp" target="_blank" rel="noopener">
         <span class="wpp-dot"></span>
-        Precisa de ajuda? Fale conosco
+        Fale com um especialista
       </a>
       <a href="#pricing" class="btn btn-primary" style="padding:11px 26px;font-size:14px;">Inscrever-se</a>
     </div>
@@ -351,8 +422,8 @@
       </div>
       <h1 class="hero-title" data-r data-d="1">
         <span class="hero-pre">Preparatório para o Título de Especialista em Medicina Intensiva</span>
-        <span class="hero-main">TEMI<br>2026</span>
-        <span class="hero-sub">Mentorias · 1ª e 2ª Fase + Revisões</span>
+        <span class="hero-main">TEMI<br>2027</span>
+        <span class="hero-sub">Mentorias · 1ª e 2ª Fase</span>
       </h1>
       <div class="hero-tags" data-r data-d="2">
         <span class="htag"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>180h de mentoria</span>
@@ -372,22 +443,22 @@
         </a>
         <a href="https://wa.me/5585998302705" target="_blank" rel="noopener" class="btn btn-ghost">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></svg>
-          Falar com a equipe
+          Falar com especialista
         </a>
       </div>
       <div class="hero-stats" data-r data-d="4">
         <div class="hst"><div class="hst-n">180h</div><div class="hst-l">De mentoria ao vivo</div></div>
         <div class="hst"><div class="hst-n">60</div><div class="hst-l">Encontros no ano</div></div>
         <div class="hst"><div class="hst-n">6</div><div class="hst-l">Simulados completos</div></div>
-        <div class="hst"><div class="hst-n">100%</div><div class="hst-l">Online</div></div>
+        <div class="hst"><div class="hst-n">+10</div><div class="hst-l">Anos mentorando</div></div>
       </div>
     </div>
 
     <div class="hero-vis" data-r data-d="2">
       <div class="flt flt-1">
-        <div class="flt-label">Treino constante</div>
-        <div class="flt-val">Questões</div>
-        <div class="flt-sub">diárias, todo o ano</div>
+        <div class="flt-label">Há mais de</div>
+        <div class="flt-val">10 anos</div>
+        <div class="flt-sub">mentorando intensivistas</div>
       </div>
       <div class="photo-wrap">
         <img src="medicos.webp" alt="Professores do Preparatório TEMI">
@@ -395,7 +466,7 @@
       <div class="photo-glow"></div>
       <div class="flt flt-2">
         <div class="flt-label">Prova de Título</div>
-        <div class="flt-val" style="color:var(--acc)">TEMI<br>2026</div>
+        <div class="flt-val" style="color:var(--acc)">TEMI<br>2027</div>
         <div class="flt-sub">1ª e 2ª fase</div>
       </div>
     </div>
@@ -406,6 +477,84 @@
 <div id="tagline">
   <p class="tlt">PREPARE-SE PARA A 1ª E A 2ª FASE COM <em>MÉTODO, CONSTÂNCIA E DIRECIONAMENTO.</em></p>
 </div>
+
+<!-- ══════════════════════ PROFESSORES ═════════════════════ -->
+<section id="professores" class="sec">
+  <div class="wrap">
+    <div class="profs-hd" data-r>
+      <div class="eyebrow ec">Quem vai te ensinar</div>
+      <h2 style="font-size:clamp(26px,4vw,44px);margin-bottom:14px;">Há mais de <span class="grn">10 anos</span><br>mentorando intensivistas</h2>
+      <p style="font-size:16px;color:var(--gl);max-width:600px;margin:0 auto;">
+        Mais do que professores: são intensivistas que vivem a UTI todos os dias e, há mais de uma década,
+        acompanham médicos de perto até a conquista do título.
+      </p>
+    </div>
+
+    <div class="years-band" data-r data-d="1">
+      <div class="yb-n">+10</div>
+      <div class="yb-t"><strong>anos preparando especialistas em Medicina Intensiva</strong><span>Uma trajetória construída à beira do leito e na sala de aula</span></div>
+    </div>
+
+    <div class="profs-grid">
+      <div class="prof-card" data-r data-d="1">
+        <div class="prof-photo">
+          <img class="ph-adailton" src="prof-adailton.webp" alt="Dr. Adailton Braga">
+        </div>
+        <div class="prof-card-tag">Mentor · Preparatório TEMI</div>
+        <div class="prof-card-name">Dr. Adailton Braga</div>
+        <div class="prof-card-spec">Médico Intensivista</div>
+        <!-- TODO trajetória: preencher quando o Dr. Adailton enviar o currículo.
+        <ul class="prof-traj">
+          <li><span class="pt-k">Formação</span>...</li>
+          <li><span class="pt-k">Atuação</span>...</li>
+          <li><span class="pt-k">Conquistas</span>...</li>
+        </ul> -->
+      </div>
+
+      <div class="prof-card" data-r data-d="2">
+        <div class="prof-photo">
+          <img class="ph-maria" src="prof-maria-helena.webp" alt="Dra. Maria Helena">
+        </div>
+        <div class="prof-card-tag">Mentora · Preparatório TEMI</div>
+        <div class="prof-card-name">Dra. Maria Helena</div>
+        <div class="prof-card-spec">Médica Intensivista</div>
+        <!-- TODO trajetória: preencher quando a Dra. Maria Helena enviar o currículo.
+        <ul class="prof-traj">
+          <li><span class="pt-k">Formação</span>...</li>
+          <li><span class="pt-k">Atuação</span>...</li>
+          <li><span class="pt-k">Conquistas</span>...</li>
+        </ul> -->
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:44px;" data-r>
+      <a href="https://wa.me/5585998302705" target="_blank" rel="noopener" class="btn btn-outline-g">Falar com especialista</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════ MÉTODO ══════════════════════════ -->
+<section id="metodo" class="sec">
+  <div class="wrap">
+    <div class="est-hd" data-r>
+      <div class="eyebrow ec">O método</div>
+      <h2 style="font-size:clamp(26px,4vw,44px);margin-bottom:14px;">Como a gente <span class="grn">leva você até o título</span></h2>
+      <p style="font-size:16px;color:var(--gl);max-width:600px;margin:0 auto;">
+        Um método refinado em mais de 10 anos de mentoria: quatro pilares que se repetem o ano inteiro, até o dia da prova.
+      </p>
+    </div>
+    <div class="met-grid">
+      <div class="met-step" data-r data-d="1"><div class="met-n">1</div><h4>Direcionamento</h4><p>Toda semana você sabe exatamente o que estudar, com base no que a banca cobra.</p></div>
+      <div class="met-step" data-r data-d="2"><div class="met-n">2</div><h4>Mentoria ao vivo</h4><p>Encontros com os professores para destrinchar os temas e tirar dúvidas de perto.</p></div>
+      <div class="met-step" data-r data-d="3"><div class="met-n">3</div><h4>Treino constante</h4><p>Questões diárias e simulados da 1ª e 2ª fase no formato real da prova.</p></div>
+      <div class="met-step" data-r data-d="4"><div class="met-n">4</div><h4>Fixação ativa</h4><p>Quiz, mapas mentais e flash cards para o conteúdo ficar, e não sumir na véspera.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
 
 <!-- ══════════════════════ FEATURES ════════════════════════ -->
 <section id="features" class="sec">
@@ -458,7 +607,7 @@
 <section id="estrutura" class="sec">
   <div class="wrap">
     <div class="est-hd" data-r>
-      <div class="eyebrow ec">Estrutura do curso</div>
+      <div class="eyebrow ec">O método na prática</div>
       <h2 style="font-size:clamp(26px,4vw,44px);margin-bottom:14px;">Uma estrutura <span class="grn">semanal completa</span></h2>
       <p style="font-size:16px;color:var(--gl);max-width:560px;margin:0 auto;">
         Toda semana, um ciclo completo de estudo para acompanhar você durante todo o ano:
@@ -512,6 +661,73 @@
 
 <div class="divider"></div>
 
+<!-- ══════════════════════ INSCRIÇÃO ═══════════════════════ -->
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="price-hd" data-r>
+      <div class="eyebrow ec">Inscrição</div>
+      <h2 style="font-size:clamp(26px,4vw,44px);margin-bottom:14px;">Garanta sua vaga na <span class="grn">Mentoria TEMI 2027</span></h2>
+      <p style="font-size:16px;color:var(--gl);max-width:560px;margin:0 auto;">
+        Uma única inscrição, um ano inteiro de preparação acompanhada — da primeira semana até a prova.
+      </p>
+    </div>
+
+    <div class="pcard" data-r data-d="1">
+      <div class="pcard-tag">Preparatório completo · 1ª e 2ª Fase</div>
+      <div class="pcard-name">Mentoria TEMI 2027</div>
+      <div class="pcard-sub">Tudo o que você precisa para conquistar o Título de Especialista em Medicina Intensiva.</div>
+      <ul class="pcard-feats">
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>180 horas de mentoria ao vivo — 60 encontros ao longo do ano</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Questões diárias para treino constante</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>6 simulados completos para a 1ª e 2ª fases</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Estrutura semanal: Como Estudar · Quiz · Mapa Mental · Flash Card · Exames Críticos</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>TEMIFLIX — vídeos semanais exclusivos para alunos</li>
+        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Conteúdo atualizado, direcionado ao perfil da banca</li>
+      </ul>
+      <div class="pcard-price">
+        <div class="pcard-lot-now" id="lot-now-name">Pré-lançamento · valor disponível agora</div>
+        <div class="pcard-price-pre">6x de</div>
+        <div class="pcard-price-val" id="lot-now-val">R$ 1.166,65</div>
+        <div class="pcard-price-period">sem juros</div>
+      </div>
+      <!-- Lotes: datas e valores lidos pelo JS (o lote atual é escolhido pela data do dia). -->
+      <ul class="lots" id="lots">
+        <li data-from="2026-12-14" data-total="6999.90"><span class="lot-n">Pré-lançamento</span><span class="lot-d"></span><span class="lot-v"></span></li>
+        <li data-from="2027-01-01" data-total="7399.90"><span class="lot-n">Lançamento</span><span class="lot-d"></span><span class="lot-v"></span></li>
+        <li data-from="2027-02-01" data-total="7799.90"><span class="lot-n">1º lote</span><span class="lot-d"></span><span class="lot-v"></span></li>
+        <li data-from="2027-03-01" data-total="8199.90"><span class="lot-n">2º lote</span><span class="lot-d"></span><span class="lot-v"></span></li>
+      </ul>
+      <a href="{{lp_checkout_url}}" class="btn btn-primary" style="font-size:17px;padding:19px 44px;">Inscreva-se agora</a>
+      <p class="pcard-wpp">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pagamento 100% seguro ·
+        <a href="https://wa.me/5585998302705" target="_blank" rel="noopener">Dúvidas? Falar com especialista</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════ FOLDER GASOMETRIA ═══════════════ -->
+<section id="folder" class="sec">
+  <div class="folder-in wrap">
+    <div class="book-stage" data-r>
+      <div class="book"><img src="folder-gasometria.png" alt="Capa do folder Gasometria na prática clínica"></div>
+    </div>
+    <div data-r data-d="1">
+      <div class="eyebrow">Material gratuito</div>
+      <h2 style="font-size:clamp(26px,4vw,40px);margin-bottom:14px;">Receba grátis o folder <span class="grn">Gasometria na prática clínica</span></h2>
+      <p style="font-size:16px;color:var(--gl);line-height:1.65;margin-bottom:26px;">
+        Um guia direto ao ponto para interpretar gasometria arterial na UTI, tema que cai na prova e aparece em todo plantão.
+        Preencha seus dados e enviamos para o seu e-mail.
+      </p>
+      <form class="lead-form" novalidate></form>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
 <!-- ══════════════════════ TEMAS ═══════════════════════════ -->
 <section id="temas" class="sec">
   <div class="wrap">
@@ -556,7 +772,7 @@
       <h2 style="font-size:clamp(26px,4vw,44px);margin-bottom:14px;">Esta mentoria foi<br>feita <span class="grn">para você</span> se...</h2>
       <p style="font-size:16px;color:var(--gl);line-height:1.65;max-width:420px;">Identifica-se com pelo menos uma das situações abaixo? Então você está no lugar certo.</p>
       <br><br>
-      <a href="https://emergencytalks.com.br?add-to-cart=24191&quantity=1&e-redirect=https://emergencytalks.com.br/carrinho/" class="btn btn-primary">Quero começar agora</a>
+      <a href="{{lp_checkout_url}}" class="btn btn-primary">Quero começar agora</a>
     </div>
     <div class="pq-checks">
       <div class="chk" data-r data-d="1">
@@ -629,43 +845,6 @@
 
 <div class="divider"></div>
 
-<!-- ══════════════════════ PROFESSORES ═════════════════════ -->
-<section id="professores" class="sec">
-  <div class="wrap">
-    <div class="profs-hd" data-r>
-      <div class="eyebrow ec">Quem vai te ensinar</div>
-      <h2 style="font-size:clamp(26px,4vw,44px);margin-bottom:14px;">Dois mentores especialistas<br>à frente da <span class="grn">sua preparação</span></h2>
-      <p style="font-size:16px;color:var(--gl);max-width:560px;margin:0 auto;">
-        Professores que vivem a UTI na prática e acompanham você de perto durante todo o ano — do
-        primeiro encontro até a prova.
-      </p>
-    </div>
-
-    <div class="profs-grid">
-      <!-- TODO: quando enviarem os currículos, readicionar bloco .prof-creds em cada card -->
-      <div class="prof-card" data-r data-d="1">
-        <div class="prof-photo">
-          <img src="medico-01.png" alt="Professor do Preparatório TEMI">
-        </div>
-        <div class="prof-card-tag">Professor</div>
-        <div class="prof-card-name">Dr. Adailton Braga</div>
-        <div class="prof-card-spec" style="margin-bottom:0;">Médico Intensivista</div>
-      </div>
-
-      <div class="prof-card" data-r data-d="2">
-        <div class="prof-photo">
-          <img src="medica-02.png" alt="Professora do Preparatório TEMI">
-        </div>
-        <div class="prof-card-tag">Professora</div>
-        <div class="prof-card-name">Dra. Maria Helena</div>
-        <div class="prof-card-spec" style="margin-bottom:0;">Médica Intensivista</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
 <!-- ══════════════════════ FAQ ══════════════════════════════ -->
 <section id="faq" class="sec">
   <div class="wrap">
@@ -686,7 +865,7 @@
           <h4>Quais são os pré-requisitos para prestar a Prova de Título em Medicina Intensiva?</h4>
           <div class="faq-tog"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
         </div>
-        <div class="faq-body"><div class="faq-bi">Os pré-requisitos são definidos pela AMIB no edital de cada ano — em geral, envolvem residência em Medicina Intensiva ou tempo mínimo de atuação comprovada em UTI. Recomendamos conferir o edital vigente no site da AMIB. Se tiver dúvida sobre o seu caso, fale com a nossa equipe no WhatsApp que ajudamos você a verificar.</div></div>
+        <div class="faq-body"><div class="faq-bi">Os pré-requisitos são definidos pela AMIB no edital de cada ano — em geral, envolvem residência em Medicina Intensiva ou tempo mínimo de atuação comprovada em UTI. Recomendamos conferir o edital vigente no site da AMIB. Se tiver dúvida sobre o seu caso, fale com um especialista no WhatsApp que ajudamos você a verificar.</div></div>
       </div>
       <div class="faq-item" data-r data-d="3">
         <div class="faq-q" onclick="faq(this)">
@@ -707,51 +886,12 @@
           <h4>Por quanto tempo tenho acesso ao conteúdo?</h4>
           <div class="faq-tog"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
         </div>
-        <div class="faq-body"><div class="faq-bi">O acesso acompanha todo o ciclo de preparação 2026: mentorias gravadas, questões, simulados e os vídeos do TEMIFLIX ficam disponíveis na plataforma durante o curso, para você revisar quando quiser.</div></div>
+        <div class="faq-body"><div class="faq-bi">O acesso acompanha todo o ciclo de preparação 2027: mentorias gravadas, questões, simulados e os vídeos do TEMIFLIX ficam disponíveis na plataforma durante o curso, para você revisar quando quiser.</div></div>
       </div>
     </div>
     <div style="text-align:center;margin-top:40px;" data-r>
       <p style="font-size:14px;color:var(--gm);margin-bottom:12px;">Tem mais alguma dúvida?</p>
-      <a href="https://wa.me/5585998302705" target="_blank" rel="noopener" class="btn btn-outline-g">Converse com a gente clicando aqui</a>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- ══════════════════════ INSCRIÇÃO ═══════════════════════ -->
-<section id="pricing" class="sec">
-  <div class="wrap">
-    <div class="price-hd" data-r>
-      <div class="eyebrow ec">Inscrição</div>
-      <h2 style="font-size:clamp(26px,4vw,44px);margin-bottom:14px;">Garanta sua vaga na <span class="grn">Mentoria TEMI 2026</span></h2>
-      <p style="font-size:16px;color:var(--gl);max-width:560px;margin:0 auto;">
-        Uma única inscrição, um ano inteiro de preparação acompanhada — da primeira semana até a prova.
-      </p>
-    </div>
-
-    <div class="pcard" data-r data-d="1">
-      <div class="pcard-tag">Preparatório completo · 1ª e 2ª Fase + Revisões</div>
-      <div class="pcard-name">Mentoria TEMI 2026</div>
-      <div class="pcard-sub">Tudo o que você precisa para conquistar o Título de Especialista em Medicina Intensiva.</div>
-      <ul class="pcard-feats">
-        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>180 horas de mentoria ao vivo — 60 encontros ao longo do ano</li>
-        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Questões diárias para treino constante</li>
-        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>6 simulados completos para a 1ª e 2ª fases</li>
-        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Estrutura semanal: Como Estudar · Quiz · Mapa Mental · Flash Card · Exames Críticos</li>
-        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>TEMIFLIX — vídeos semanais exclusivos para alunos</li>
-        <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Conteúdo atualizado, direcionado ao perfil da banca</li>
-      </ul>
-      <div class="pcard-price">
-        <div class="pcard-price-pre">6x de</div>
-        <div class="pcard-price-val">R$ 2.309,45</div>
-        <div class="pcard-price-period">sem juros</div>
-      </div>
-      <a href="https://emergencytalks.com.br?add-to-cart=24191&quantity=1&e-redirect=https://emergencytalks.com.br/carrinho/" class="btn btn-primary" style="font-size:17px;padding:19px 44px;">Inscreva-se agora</a>
-      <p class="pcard-wpp">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pagamento 100% seguro ·
-        <a href="https://wa.me/5585998302705" target="_blank" rel="noopener">Dúvidas? Fale no WhatsApp</a>
-      </p>
+      <a href="https://wa.me/5585998302705" target="_blank" rel="noopener" class="btn btn-outline-g">Falar com especialista</a>
     </div>
   </div>
 </section>
@@ -776,9 +916,23 @@
 <!-- ══════════════════════ STICKY ═══════════════════════════ -->
 <div id="sticky">
   <div class="sticky-in">
-    <span class="sticky-txt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>TEMI 2026</span></span>
+    <span class="sticky-txt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg><span>TEMI 2027</span></span>
     <a href="#pricing" class="btn btn-primary" style="padding:12px 28px;font-size:14px;">Inscrever-se</a>
-    <a href="https://wa.me/5585998302705" class="sticky-wa" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.15-.174.2-.298.298-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .103 5.36.1 11.948c0 2.096.546 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.454h.005c6.582 0 11.946-5.361 11.949-11.949a11.9 11.9 0 00-3.479-8.404"/></svg></a>
+    <a href="https://wa.me/5585998302705" class="sticky-wa" target="_blank" rel="noopener" aria-label="Falar com especialista"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.15-.174.2-.298.298-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .103 5.36.1 11.948c0 2.096.546 4.142 1.588 5.945L0 24l6.335-1.652a11.882 11.882 0 005.71 1.454h.005c6.582 0 11.946-5.361 11.949-11.949a11.9 11.9 0 00-3.479-8.404"/></svg></a>
+  </div>
+</div>
+
+<!-- ══════════════════════ POPUP FOLDER ════════════════════ -->
+<div id="lead-pop" aria-hidden="true">
+  <div class="lp-box" role="dialog" aria-modal="true" aria-labelledby="lp-title">
+    <button class="lp-x" type="button" aria-label="Fechar">&times;</button>
+    <div class="lp-book"><div class="book book-sm"><img src="folder-gasometria.png" alt=""></div></div>
+    <div class="lp-body">
+      <div class="eyebrow">Presente para você</div>
+      <h3 id="lp-title">Folder grátis: <span class="grn">Gasometria na prática clínica</span></h3>
+      <p>Deixe seus dados e receba no seu e-mail.</p>
+      <form class="lead-form" novalidate></form>
+    </div>
   </div>
 </div>
 
@@ -806,6 +960,95 @@
     });
     if (!open) { item.classList.add('open'); body.style.maxHeight = body.scrollHeight + 'px'; }
   }
+
+  /* ── Lotes: o atual é o último cuja data já chegou (antes do 1º, vale o 1º) ── */
+  (() => {
+    const brl = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+    const items = [...document.querySelectorAll('#lots li')];
+    const today = new Date(); today.setHours(0,0,0,0);
+    const start = li => { const [y,m,d] = li.dataset.from.split('-').map(Number); return new Date(y, m-1, d); };
+    let cur = 0;
+    items.forEach((li, i) => { if (start(li) <= today) cur = i; });
+    items.forEach((li, i) => {
+      const total = Number(li.dataset.total), parc = Math.round(total / 6 * 100) / 100;
+      const date = start(li).toLocaleDateString('pt-BR');
+      li.className = i < cur ? 'past' : i === cur ? 'now' : 'locked';
+      li.querySelector('.lot-d').textContent = i < cur ? 'Encerrado' : i === cur ? 'Disponível agora' : `Abre em ${date}`;
+      li.querySelector('.lot-v').textContent = i === cur ? `6x de ${brl(parc)}` : '';
+      if (i === cur) {
+        document.getElementById('lot-now-name').textContent = `${li.querySelector('.lot-n').textContent} · valor disponível agora`;
+        document.getElementById('lot-now-val').textContent = brl(parc);
+      }
+    });
+  })();
+
+  /* ── Captura: folder de gasometria ─────────────────────────
+     LEAD_ENDPOINT: URL que recebe o POST (JSON) com os dados do lead
+     e dispara o e-mail com o folder (RD Station, webhook, Zapier...).
+     Enquanto estiver vazio, o formulário avisa que o envio não está configurado. */
+  const LEAD_ENDPOINT = '';
+  const LEAD_DONE = 'temi_folder_ok';
+  const store = (s, k, v) => { try { return v === undefined ? window[s].getItem(k) : window[s].setItem(k, v); } catch (e) { return null; } };
+
+  const FORM_HTML = `
+    <input name="nome" type="text" placeholder="Nome completo" autocomplete="name" required>
+    <input name="email" type="email" placeholder="Seu melhor e-mail" autocomplete="email" required>
+    <input name="whatsapp" type="tel" placeholder="WhatsApp com DDD" autocomplete="tel" required>
+    <select name="tempo_uti" required>
+      <option value="" disabled selected>Há quanto tempo atua na Medicina Intensiva?</option>
+      <option>Ainda não atuo</option>
+      <option>Menos de 1 ano</option>
+      <option>1 a 3 anos</option>
+      <option>3 a 5 anos</option>
+      <option>5 a 10 anos</option>
+      <option>Mais de 10 anos</option>
+    </select>
+    <button class="btn btn-primary" type="submit">Quero receber o folder grátis</button>
+    <p class="lf-msg" role="status"></p>`;
+
+  document.querySelectorAll('.lead-form').forEach(f => {
+    f.innerHTML = FORM_HTML;
+    const tel = f.querySelector('[name=whatsapp]');
+    tel.addEventListener('input', () => {
+      const d = tel.value.replace(/\D/g, '').slice(0, 11);
+      tel.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`
+                : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
+    });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const msg = f.querySelector('.lf-msg');
+      const data = Object.fromEntries(new FormData(f));
+      msg.className = 'lf-msg err';
+      if (data.nome.trim().split(/\s+/).length < 2) return msg.textContent = 'Informe seu nome completo.';
+      if (!/^\S+@\S+\.\S+$/.test(data.email)) return msg.textContent = 'Informe um e-mail válido.';
+      if (data.whatsapp.replace(/\D/g, '').length < 10) return msg.textContent = 'Informe seu WhatsApp com DDD.';
+      if (!data.tempo_uti) return msg.textContent = 'Selecione há quanto tempo atua na Medicina Intensiva.';
+      if (!LEAD_ENDPOINT) return msg.textContent = 'Envio ainda não configurado.';
+      const btn = f.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Enviando...';
+      try {
+        const r = await fetch(LEAD_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ ...data, origem:'lp-temi-2027-folder-gasometria' }) });
+        if (!r.ok) throw new Error(r.status);
+        store('localStorage', LEAD_DONE, '1');
+        f.innerHTML = '<p class="lf-ok">Pronto! Enviamos o folder para <strong></strong>. Confira também o spam.</p>';
+        f.querySelector('strong').textContent = data.email;
+      } catch (err) {
+        msg.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
+        btn.disabled = false; btn.textContent = 'Quero receber o folder grátis';
+      }
+    });
+  });
+
+  const pop = document.getElementById('lead-pop');
+  const closePop = () => { pop.classList.remove('vis'); pop.setAttribute('aria-hidden', 'true'); };
+  pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('.lp-x')) closePop(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+  setTimeout(() => {
+    if (store('localStorage', LEAD_DONE) || store('sessionStorage', 'temi_pop_seen')) return;
+    store('sessionStorage', 'temi_pop_seen', '1');
+    pop.classList.add('vis'); pop.setAttribute('aria-hidden', 'false');
+  }, 5000);
 
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
