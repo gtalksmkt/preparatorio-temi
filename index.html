@@ -70,6 +70,8 @@
   .brand { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:800; color:var(--white); }
   .nav-r { display:flex; align-items:center; gap:20px; }
   .nav-wpp { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:var(--gl); }
+  .brand-logo { height:44px; width:auto; display:block; }
+  .nav-insc { padding:11px 26px; font-size:14px; }
   .wpp-dot { width:8px; height:8px; border-radius:50%; background:#25D366; animation:pg 2.2s infinite; }
   @keyframes pg { 0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.5)} 60%{box-shadow:0 0 0 7px rgba(37,211,102,0)} }
 
@@ -366,6 +368,9 @@
     .met-step:not(:last-child)::after { display:none; }
     .folder-in { grid-template-columns:1fr; gap:44px; }
   }
+  @media (max-width:860px) {
+    .nav-wpp { display:none; }
+  }
   @media (max-width:600px) {
     .sec { padding:72px 20px; }
     .feat-grid { grid-template-columns:1fr; }
@@ -374,6 +379,11 @@
     .hero-stats { flex-wrap:wrap; gap:14px 0; }
     .hst { padding:0 16px; }
     .nav-wpp { display:none; }
+    #nav { padding:12px 14px; }
+    .nav-row { gap:10px; }
+    .nav-r { gap:8px; }
+    .brand-logo { height:34px; }
+    .nav-insc { padding:12px 16px; font-size:13px; }
     .hero-vis { display:none; }
     #hero { min-height:auto; padding-bottom:64px; }
     .temiflix { padding:30px 24px; }
@@ -400,14 +410,14 @@
 <nav id="nav">
   <div class="nav-row">
     <a href="#" class="brand">
-      <img src="logo-temi.webp" alt="Preparatório TEMI" style="height:44px;width:auto;">
+      <img src="logo-temi.webp" alt="Preparatório TEMI" class="brand-logo">
     </a>
     <div class="nav-r">
       <a href="https://wa.me/5585998302705" class="nav-wpp" target="_blank" rel="noopener">
         <span class="wpp-dot"></span>
         Fale com um especialista
       </a>
-      <a href="#pricing" class="btn btn-primary" style="padding:11px 26px;font-size:14px;">Inscrever-se</a>
+      <a href="#pricing" class="btn btn-primary nav-insc">Inscrever-se</a>
     </div>
   </div>
 </nav>
