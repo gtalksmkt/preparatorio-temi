@@ -993,10 +993,8 @@
   })();
 
   /* ── Captura: folder de gasometria ─────────────────────────
-     LEAD_ENDPOINT: URL que recebe o POST (JSON) com os dados do lead
-     e dispara o e-mail com o folder (RD Station, webhook, Zapier...).
-     Enquanto estiver vazio, o formulário avisa que o envio não está configurado. */
-  const LEAD_ENDPOINT = '';
+     O envio é feito pela integração do CRM (action do form / script do CRM).
+     Aqui só montamos os campos e validamos antes de deixar o envio seguir. */
   const LEAD_DONE = 'temi_folder_ok';
   const store = (s, k, v) => { try { return v === undefined ? window[s].getItem(k) : window[s].setItem(k, v); } catch (e) { return null; } };
 
@@ -1013,6 +1011,7 @@
       <option>5 a 10 anos</option>
       <option>Mais de 10 anos</option>
     </select>
+    <input type="hidden" name="origem" value="lp-temi-2027-folder-gasometria">
     <button class="btn btn-primary" type="submit">Quero receber o folder grátis</button>
     <p class="lf-msg" role="status"></p>`;
 
@@ -1024,29 +1023,17 @@
       tel.value = d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`
                 : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
     });
-    f.addEventListener('submit', async e => {
-      e.preventDefault();
+    f.addEventListener('submit', e => {
       const msg = f.querySelector('.lf-msg');
       const data = Object.fromEntries(new FormData(f));
+      const erro = data.nome.trim().split(/\s+/).length < 2 ? 'Informe seu nome completo.'
+        : !/^\S+@\S+\.\S+$/.test(data.email) ? 'Informe um e-mail válido.'
+        : data.whatsapp.replace(/\D/g, '').length < 10 ? 'Informe seu WhatsApp com DDD.'
+        : !data.tempo_uti ? 'Selecione há quanto tempo atua na Medicina Intensiva.' : '';
       msg.className = 'lf-msg err';
-      if (data.nome.trim().split(/\s+/).length < 2) return msg.textContent = 'Informe seu nome completo.';
-      if (!/^\S+@\S+\.\S+$/.test(data.email)) return msg.textContent = 'Informe um e-mail válido.';
-      if (data.whatsapp.replace(/\D/g, '').length < 10) return msg.textContent = 'Informe seu WhatsApp com DDD.';
-      if (!data.tempo_uti) return msg.textContent = 'Selecione há quanto tempo atua na Medicina Intensiva.';
-      if (!LEAD_ENDPOINT) return msg.textContent = 'Envio ainda não configurado.';
-      const btn = f.querySelector('button');
-      btn.disabled = true; btn.textContent = 'Enviando...';
-      try {
-        const r = await fetch(LEAD_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({ ...data, origem:'lp-temi-2027-folder-gasometria' }) });
-        if (!r.ok) throw new Error(r.status);
-        store('localStorage', LEAD_DONE, '1');
-        f.innerHTML = '<p class="lf-ok">Pronto! Enviamos o folder para <strong></strong>. Confira também o spam.</p>';
-        f.querySelector('strong').textContent = data.email;
-      } catch (err) {
-        msg.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
-        btn.disabled = false; btn.textContent = 'Quero receber o folder grátis';
-      }
+      msg.textContent = erro;
+      if (erro) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+      store('localStorage', LEAD_DONE, '1');
     });
   });
 
