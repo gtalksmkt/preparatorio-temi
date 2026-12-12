@@ -246,11 +246,19 @@
   .lf-msg { font-size:13px; min-height:18px; }
   .lf-msg.err { color:#ff8a8a; }
   .lf-ok { padding:18px; border-radius:14px; background:var(--ad); border:1px solid rgba(46,233,111,.35); color:var(--white); font-size:15px; }
+  #lead-ok .lp-box { flex-direction:column; text-align:center; max-width:480px; gap:0; }
+  .ok-ic { width:72px; height:72px; border-radius:50%; background:var(--acc); display:flex; align-items:center; justify-content:center; margin-bottom:20px; box-shadow:0 0 40px var(--ag); }
+  .ok-ic svg { width:36px; height:36px; stroke:#03150a; fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+  #lead-ok h3 { font-size:24px; color:var(--white); margin-bottom:10px; }
+  #lead-ok p { font-size:15px; color:var(--gl); line-height:1.6; }
+  #lead-ok p strong { color:var(--white); }
+  #lead-ok .ok-spam { font-size:13px; color:var(--gm); margin-top:10px; }
+  #lead-ok .btn { margin-top:24px; width:100%; }
 
-  #lead-pop { position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:0; pointer-events:none; transition:opacity .3s; }
-  #lead-pop.vis { opacity:1; pointer-events:auto; }
+  #lead-pop, #lead-ok { position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.7); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:0; pointer-events:none; transition:opacity .3s; }
+  #lead-pop.vis, #lead-ok.vis { opacity:1; pointer-events:auto; }
   .lp-box { position:relative; display:flex; align-items:center; gap:30px; max-width:720px; width:100%; max-height:92vh; overflow:auto; padding:34px 36px; border-radius:var(--r); background:#0d120f; border:1.5px solid rgba(46,233,111,.45); box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 80px rgba(46,233,111,.12); transform:translateY(16px) scale(.97); transition:transform .3s; }
-  #lead-pop.vis .lp-box { transform:none; }
+  #lead-pop.vis .lp-box, #lead-ok.vis .lp-box { transform:none; }
   .lp-book { perspective:1000px; flex-shrink:0; }
   .lp-body h3 { font-size:22px; color:var(--white); line-height:1.2; margin-bottom:6px; }
   .lp-body > p { font-size:14px; color:var(--gl); margin-bottom:18px; }
@@ -946,6 +954,20 @@
   </div>
 </div>
 
+<!-- ══════════════════════ SUCESSO FOLDER ══════════════════ -->
+<div id="lead-ok" aria-hidden="true">
+  <div class="lp-box" role="dialog" aria-modal="true" aria-labelledby="ok-title">
+    <button class="lp-x" type="button" aria-label="Fechar">&times;</button>
+    <div class="ok-ic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h3 id="ok-title">Parabéns<span id="ok-nome"></span>! 🎉</h3>
+    <p>Seu folder <strong>Gasometria na prática clínica</strong> está a caminho do e-mail <strong id="ok-email"></strong>.</p>
+    <p class="ok-spam">Não chegou em alguns minutos? Confira a caixa de spam ou promoções.</p>
+    <a href="#pricing" class="btn btn-primary ok-cta">Conhecer a Mentoria TEMI 2027</a>
+  </div>
+</div>
+<!-- o CRM pode usar este iframe como target para enviar sem sair da página -->
+<iframe name="lead-sink" title="" hidden></iframe>
+
 <!-- ══════════════════════ JS ══════════════════════════════ -->
 <script>
   const nav = document.getElementById('nav');
@@ -1034,12 +1056,27 @@
       msg.textContent = erro;
       if (erro) { e.preventDefault(); e.stopImmediatePropagation(); return; }
       store('localStorage', LEAD_DONE, '1');
+      // envio segue pelo CRM sem sair da página: com action, vai para o iframe oculto; sem action, não recarrega
+      if (f.getAttribute('action')) f.target = 'lead-sink'; else e.preventDefault();
+      setTimeout(() => showOk(data), 0);
     });
   });
 
   const pop = document.getElementById('lead-pop');
-  const closePop = () => { pop.classList.remove('vis'); pop.setAttribute('aria-hidden', 'true'); };
-  pop.addEventListener('click', e => { if (e.target === pop || e.target.closest('.lp-x')) closePop(); });
+  const ok = document.getElementById('lead-ok');
+  const closePop = () => [pop, ok].forEach(m => { m.classList.remove('vis'); m.setAttribute('aria-hidden', 'true'); });
+  function showOk(data) {
+    document.getElementById('ok-nome').textContent = data.nome ? ', ' + data.nome.trim().split(/\s+/)[0] : '';
+    document.getElementById('ok-email').textContent = data.email;
+    document.querySelectorAll('.lead-form').forEach(f => {
+      f.innerHTML = '<p class="lf-ok">✓ Pronto! Seu folder está a caminho do seu e-mail.</p>';
+    });
+    closePop();
+    ok.classList.add('vis'); ok.setAttribute('aria-hidden', 'false');
+  }
+  [pop, ok].forEach(m => m.addEventListener('click', e => {
+    if (e.target === m || e.target.closest('.lp-x') || e.target.closest('.ok-cta')) closePop();
+  }));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
   setTimeout(() => {
     if (store('localStorage', LEAD_DONE) || store('sessionStorage', 'temi_pop_seen')) return;
