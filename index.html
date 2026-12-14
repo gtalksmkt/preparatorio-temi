@@ -219,7 +219,9 @@
   .yb-t strong { display:block; font-size:clamp(16px,2.2vw,21px); font-weight:800; color:var(--white); }
   .yb-t span { font-size:14px; color:var(--gl); }
   .prof-traj { list-style:none; display:flex; flex-direction:column; gap:10px; }
-  .prof-traj li { padding:12px 16px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--gbd); font-size:13.5px; color:var(--gl); }
+  .prof-traj li { display:flex; align-items:flex-start; gap:12px; padding:12px 16px; border-radius:12px; background:rgba(255,255,255,.04); border:1px solid var(--gbd); font-size:13.5px; color:var(--gl); }
+  .pt-i { flex-shrink:0; display:flex; width:32px; height:32px; align-items:center; justify-content:center; border-radius:9px; background:rgba(46,233,111,.1); }
+  .pt-i svg { width:18px; height:18px; stroke:var(--acc); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .pt-k { display:block; font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--acc); margin-bottom:2px; }
 
   /* ═══ MÉTODO ═════════════════════════════════════════════════ */
@@ -525,13 +527,13 @@
         </div>
         <div class="prof-card-tag">Mentor · Preparatório TEMI</div>
         <div class="prof-card-name">Dr. Adailton Braga</div>
-        <div class="prof-card-spec">Médico Intensivista</div>
-        <!-- TODO trajetória: preencher quando o Dr. Adailton enviar o currículo.
+        <div class="prof-card-spec">Médico Intensivista · CRM-SP 65159</div>
         <ul class="prof-traj">
-          <li><span class="pt-k">Formação</span>...</li>
-          <li><span class="pt-k">Atuação</span>...</li>
-          <li><span class="pt-k">Conquistas</span>...</li>
-        </ul> -->
+          <li><span class="pt-i"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><div><span class="pt-k">Especialidades</span>Medicina Intensiva (RQE 5063) · Cardiologia (RQE 1533) · Clínica Médica (RQE 1534)</div></li>
+          <li><span class="pt-i"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><span class="pt-k">Formação</span>Medicina pela Faculdade de Ciências Médicas de Santos · Residência em Clínica Médica pela Secretaria de Saúde do Estado de São Paulo · Residência em Cardiologia pelo Instituto Dante Pazzanese · Especialista em Medicina Intensiva pela AMIB</div></li>
+          <li><span class="pt-i"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><span class="pt-k">Atuação</span>Plantonista da UTI da Santa Casa de São Paulo e da UTI do Instituto do Câncer do Estado de São Paulo (ICESP)</div></li>
+          <li><span class="pt-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></svg></span><div><span class="pt-k">Trajetória</span>Coordenador da UTI Cardiopulmonar do Hospital de Messejana por 5 anos · Professor de Medicina da Universidade de Fortaleza (2009–2020) · Instrutor de ATLS pelo Colégio Brasileiro de Cirurgiões, de ACLS pela American Heart Association e do módulo de cardiointensivismo da pós-graduação da AMIB</div></li>
+        </ul>
       </div>
 
       <div class="prof-card" data-r data-d="2">
@@ -540,13 +542,11 @@
         </div>
         <div class="prof-card-tag">Mentora · Preparatório TEMI</div>
         <div class="prof-card-name">Dra. Maria Helena</div>
-        <div class="prof-card-spec">Médica Intensivista</div>
-        <!-- TODO trajetória: preencher quando a Dra. Maria Helena enviar o currículo.
+        <div class="prof-card-spec">Médica Intensivista · CRM-SP 72346</div>
         <ul class="prof-traj">
-          <li><span class="pt-k">Formação</span>...</li>
-          <li><span class="pt-k">Atuação</span>...</li>
-          <li><span class="pt-k">Conquistas</span>...</li>
-        </ul> -->
+          <li><span class="pt-i"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><div><span class="pt-k">Especialidade</span>Medicina Intensiva (RQE 4938)</div></li>
+          <li><span class="pt-i"><svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><div><span class="pt-k">Formação</span>Universidade Metropolitana de Santos (1991)</div></li>
+        </ul>
       </div>
     </div>
 
