@@ -198,6 +198,10 @@
   .prof-photo img { position:absolute; display:block; height:auto; max-width:none; }
   .ph-adailton { width:127%; left:-13.5%; top:-30.6%; }
   .ph-maria { width:100%; left:0; top:-8.5%; }
+  /* desktop: foto menor, centralizada (mesmo enquadramento) */
+  @media (min-width:961px) {
+    .prof-photo { width:240px; margin:0 auto 24px; border-radius:16px; }
+  }
   .prof-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 55%,rgba(3,5,4,.55) 100%); pointer-events:none; }
   .prof-card-tag { font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--acc); margin-bottom:8px; }
   .prof-card-name { font-size:23px; font-weight:900; color:var(--white); letter-spacing:-.4px; margin-bottom:4px; }
